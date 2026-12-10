@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ветка – цветочная мастерская на Окружной, Москва</title>
+<meta name="description" content="Цветочная мастерская «Ветка» у станции Окружная: авторские букеты, экзотические цветы, новогодние композиции. Гостиничный проезд, 8к1. Пн–Сб 8:00–21:00, Вс 10:00–21:00.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Ветка – цветочная мастерская на Окружной">
+<meta property="og:description" content="Выходите из зоны цветочного комфорта вместе с нами. Гостиничный проезд, 8к1.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Marck+Script&family=Oranienbaum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0E0A07; --choc:#1C1510; --gold:#D7B062; --champ:#EFE3CB; --haze:#B9A88C; --ilex:#E8743A;
+  --serif:"Oranienbaum","Times New Roman",serif; --sans:"Golos Text",system-ui,sans-serif; --script:"Marck Script",cursive;
+  --gold-grad:linear-gradient(100deg,#9C7430 0%,#D7B062 26%,#F2D9A0 46%,#B8893A 64%,#E9CC8A 82%,#9C7430 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{background:var(--night);color:var(--champ);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+img{display:block;max-width:100%;-webkit-user-drag:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+
+/* фото без рамок: края растворяются в темноте, как на их снимках */
+.lit{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.lit-soft{-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%)}
+.stage .bouquet{-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);filter:brightness(.92) contrast(1.08)}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:rgba(14,10,7,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(215,176,98,.18)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 var(--script);color:var(--gold)}
+.logo img{width:42px;height:42px;border-radius:50%}
+.nav{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--haze)}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 16px/1 var(--sans);text-decoration:none;border-radius:999px;padding:14px 24px;transition:background .2s,color .2s,border-color .2s}
+.btn-gold{background:var(--gold);color:var(--night)}
+.btn-gold:hover{background:#E9CC8A}
+.btn-line{border:1px solid rgba(215,176,98,.55);color:var(--champ)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.top .btn{padding:10px 18px;font-size:15px}
+
+/* первый экран */
+.hero{position:relative;min-height:calc(100svh - 64px);max-height:780px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding-block:24px}
+.h1{font:400 clamp(52px,6.4vw,96px)/1 var(--serif);letter-spacing:-.01em;width:fit-content;max-width:none;background:var(--gold-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.h1 .kind{display:block;font-size:clamp(34px,3.4vw,52px);line-height:1.05}
+.h1 .name{display:block;font:400 clamp(110px,12vw,190px)/1 var(--script);padding:.04em .1em .06em 0;margin-top:.02em}
+.place{display:block;font:400 clamp(17px,1.4vw,20px)/1.3 var(--sans);color:var(--haze);margin-top:4px;letter-spacing:.02em}
+.lead{margin-top:26px;font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:28ch;color:var(--champ)}
+.lead-src{display:block;font-size:14px;color:var(--haze);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stage{position:relative;height:min(640px,calc(100svh - 112px));min-height:440px;display:grid;place-items:center}
+.ring{position:absolute;width:min(560px,96%);aspect-ratio:1;overflow:visible}
+.ring circle{fill:none;stroke:url(#g);stroke-width:2}
+.stage .bouquet{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
+.tag{position:absolute;right:2%;bottom:8%;font:400 26px/1.1 var(--script);color:var(--gold);text-align:right}
+.tag small{display:block;font:400 13px/1.3 var(--sans);color:var(--haze)}
+
+/* секции */
+section{padding-block:clamp(64px,9vh,104px)}
+.h2{font:400 clamp(36px,3.8vw,54px)/1.06 var(--serif);color:var(--gold);max-width:20ch}
+.sub{font-size:17px;color:var(--haze);max-width:54ch;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+
+/* витрина */
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.strip{display:flex;gap:22px;width:max-content;padding-bottom:6px}
+.card{flex:none;width:clamp(180px,min(21vw,calc((100svh - 420px)*.75)),270px)}
+@media (prefers-reduced-motion:no-preference){.strip{animation:marq 60s linear infinite}.marq:hover .strip{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}}
+@keyframes marq{to{transform:translateX(calc(-50% - 11px))}}
+.card .ph{aspect-ratio:3/4;overflow:hidden;background:#000;border:1px solid rgba(215,176,98,.28)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card p{font-size:15px;line-height:1.35;margin-top:10px;color:var(--champ)}
+.card b{display:block;font:400 24px/1 var(--serif);color:var(--ilex);margin-top:4px}
+.arrows{display:flex;gap:10px}
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid rgba(215,176,98,.55);background:none;color:var(--gold);font-size:20px;cursor:pointer}
+.arr:hover{background:var(--gold);color:var(--night)}
+.fine{font-size:14px;color:var(--haze);margin-top:12px}
+
+/* не только розы */
+.exo{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.diary{font:400 clamp(24px,2.1vw,30px)/1.3 var(--serif);color:var(--champ);margin-top:24px;max-width:26ch}
+.diary-src{display:block;font:400 14px/1.4 var(--sans);color:var(--haze);margin-top:8px}
+.prices{margin-top:26px;border-top:1px solid rgba(215,176,98,.22)}
+.row{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid rgba(215,176,98,.22);font-size:16px}
+.row span:last-child{font:400 22px/1 var(--serif);color:var(--ilex);white-space:nowrap}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:min(600px,calc(100svh - 120px))}
+.grid4 figure{position:relative;overflow:hidden}
+.grid4 img{width:100%;height:100%;object-fit:cover}
+.grid4 figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:400 22px/1 var(--script);color:var(--gold)}
+
+/* новый год */
+.winter{background:var(--choc)}
+.wgrid{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:1fr 1fr;gap:8px;height:min(560px,calc(100svh - 230px))}
+.wgrid figure{overflow:hidden;background:#000}
+.wgrid img{width:100%;height:100%;object-fit:cover}
+.wgrid .big{grid-row:span 2}
+.wnote{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px;font-size:16px;color:var(--haze)}
+.wnote b{color:var(--champ);font-weight:500}
+
+/* отзывы */
+.rev-g{display:grid;grid-template-columns:1.1fr 1.9fr;gap:56px;align-items:start}
+.big-q{font:400 clamp(30px,3vw,44px)/1.18 var(--serif);color:var(--champ)}
+.big-q em{font-style:normal;color:var(--gold)}
+.big-q cite{display:block;font:400 14px/1.4 var(--sans);color:var(--haze);margin-top:16px;font-style:normal}
+.score{display:flex;align-items:baseline;gap:12px;margin-top:30px}
+.score b{font:400 64px/1 var(--serif);color:var(--gold)}
+.score span{font-size:14px;color:var(--haze);max-width:24ch;line-height:1.4}
+.revs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rev{border-top:1px solid rgba(215,176,98,.3);padding-top:16px}
+.rev p{font-size:15.5px;line-height:1.6}
+.rev cite{display:block;font:400 22px/1.1 var(--script);color:var(--gold);margin-top:10px;font-style:normal}
+.rev cite small{font:400 13px var(--sans);color:var(--haze);margin-left:8px}
+
+/* как заказать */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.step{border-top:1px solid rgba(215,176,98,.3);padding-top:18px}
+.step i{display:block;font:400 46px/1 var(--serif);color:var(--gold);font-style:normal;margin-bottom:10px}
+.step h3{font:500 19px/1.3 var(--sans);margin-bottom:8px}
+.step p{font-size:15.5px;color:var(--haze);line-height:1.55}
+.how .acts{margin-top:36px}
+
+/* адрес */
+.shop{background:var(--choc)}
+.shop-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.shop-pic{height:min(540px,calc(100svh - 120px));overflow:hidden;background:#000}
+.shop-pic img{width:100%;height:100%;object-fit:cover}
+.addr{font:400 30px/1.2 var(--serif);margin-top:20px}
+.dl{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:8px 22px;font-size:15.5px}
+.dl dt{color:var(--haze)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{font-size:13.5px;border:1px solid rgba(215,176,98,.35);border-radius:999px;padding:5px 12px;color:var(--haze)}
+.shop .acts{margin-top:24px}
+
+/* подвал */
+footer{padding:44px 0 110px;font-size:14.5px;color:var(--haze);border-top:1px solid rgba(215,176,98,.16)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* плавающая кнопка */
+.float{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);text-decoration:none;border-radius:999px;padding:12px 20px 12px 14px;font:500 16px/1 var(--sans);box-shadow:0 12px 30px -10px rgba(0,0,0,.8)}
+.float svg{width:24px;height:24px}
+.float:hover{background:#E9CC8A}
+
+/* одно движение: кольцо логотипа рисуется золотом, заголовок вспыхивает */
+@media (prefers-reduced-motion:no-preference){
+  .ring circle{stroke-dasharray:1760;stroke-dashoffset:1760;animation:draw 2.2s cubic-bezier(.6,.1,.3,1) .2s forwards}
+  .h1{animation:gold 2.6s ease-out .4s both}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes gold{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ноутбуки с низким экраном: каждый блок целиком в экран */
+@media (max-height:820px) and (min-width:901px){
+  section{padding-block:38px}
+  .h1 .kind{font-size:clamp(30px,3vw,44px)}
+  .h1 .name{font-size:clamp(100px,10.5vw,160px)}
+  .lead{margin-top:16px}
+  .acts{margin-top:22px}
+  .h2{font-size:clamp(32px,3.1vw,44px);max-width:none}
+  .sub{margin-top:8px;font-size:16px;line-height:1.5}
+  .head{margin-bottom:20px}
+  .card p{margin-top:6px}
+  .fine{margin-top:4px}
+  .diary{margin-top:14px;font-size:24px}
+  .prices{margin-top:16px}
+  .row{padding:6px 0}
+  .grid4{height:calc(100svh - 64px - 76px)}
+  .wgrid{height:calc(100svh - 64px - 268px)}
+  .wnote{margin-top:16px;font-size:15px}
+  .score{margin-top:18px}
+  .score b{font-size:54px}
+  .revs{gap:14px}
+  .rev p{font-size:14.5px;line-height:1.5}
+  .steps{margin-top:26px}
+  .how .acts{margin-top:26px}
+  .shop-pic{height:calc(100svh - 64px - 76px)}
+}
+@media (max-width:1100px){.revs{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr;max-height:none;gap:8px}
+  .stage{height:480px;min-height:0}
+  .exo,.shop-g,.rev-g{grid-template-columns:1fr;gap:32px}
+  .grid4{height:520px}
+  .wgrid{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .wgrid figure{aspect-ratio:3/4}
+  .wgrid .big{grid-row:auto}
+  .wnote{grid-template-columns:1fr;gap:12px}
+  .steps{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .top .wrap{gap:12px}
+  .top .btn{margin-left:auto}
+  .logo{font-size:26px}
+  .h1 .name{font-size:96px}
+  .h1 .kind{font-size:34px}
+  .stage{height:420px}
+  .tag{right:0;bottom:2%}
+  .head{flex-direction:column;align-items:start}
+  .arrows{display:none}
+  .grid4{height:440px}
+  .shop-pic{height:340px}
+  .float span{display:none}
+  .float{padding:14px}
+  .dl{grid-template-columns:1fr;gap:2px}
+  .dl dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ветка, наверх"><img src="assets/logo.webp" alt="Логотип мастерской Ветка" width="42" height="42">Ветка</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#showcase">Витрина</a>
+      <a href="#exotic">Необычные цветы</a>
+      <a href="#winter">Новый год</a>
+      <a href="#shop">Адрес</a>
+    </nav>
+    <a class="btn btn-gold" href="https://wa.me/79771103301" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero" id="hero">
+    <div>
+      <h1 class="h1"><span class="kind">Цветочная мастерская</span><span class="name">Ветка</span></h1>
+      <span class="place">на Окружной</span>
+      <p class="lead">Выходите из зоны цветочного комфорта вместе с нами.</p>
+    </div>
+    <div class="stage">
+      <svg class="ring" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7430"/><stop offset=".45" stop-color="#F2D9A0"/><stop offset="1" stop-color="#B8893A"/></linearGradient></defs><circle cx="300" cy="300" r="280"/></svg>
+      <img class="bouquet lit-soft" src="assets/hero.webp" alt="Осенняя композиция с амарантом, розами и ягодами на тёмном фоне" fetchpriority="high">
+    </div>
+  </div>
+
+  <section id="showcase">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 class="h2">Витрина 1 декабря</h2>
+          <p class="sub">Так мастерская показывает готовые букеты в канале – с составом и ценой. Понравился – напишите, соберут такой же или похожий под ваш бюджет.</p>
+        </div>
+      </div>
+      </div>
+      <div class="marq"><div class="strip" id="strip">
+        <figure class="card"><div class="ph"><img src="assets/w6.webp" alt="Букет с кустовой розой, гвоздикой и герберой" loading="lazy"></div><p>С кустовой розой и диантусом<b>3 635 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w2.webp" alt="Букет с хризантемой Момоко и герберами" loading="lazy"></div><p>С хризантемой и герберой<b>3 285 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w1.webp" alt="Композиция с кустовой розой, орхидеей и магнолией" loading="lazy"></div><p>Композиция с орхидеей и магнолией<b>5 523 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w5.webp" alt="Букет с кустовой розой, тюльпаном и амариллисом" loading="lazy"></div><p>С тюльпаном и амариллисом<b>2 795 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w3.webp" alt="Букет с бордовой хризантемой бигуди и альстромерией" loading="lazy"></div><p>С хризантемой бигуди<b>5 105 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w4.webp" alt="Букет с кустовой розой, эустомой и хризантемой" loading="lazy"></div><p>С эустомой и хризантемой<b>3 595 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w7.webp" alt="Букет с розой, брассикой и магнолией" loading="lazy"></div><p>С брассикой и магнолией<b>6 574 ₽</b></p></figure>
+        <figure class="card"><div class="ph"><img src="assets/w8.webp" alt="Небольшие букеты-комплименты" loading="lazy"></div><p>Комплименты<b>от 1 855 ₽</b></p></figure>
+      </div></div>
+      <div class="wrap"><p class="fine">Цены из поста мастерской 1 декабря – на момент публикации. Витрина меняется каждую неделю.</p></div>
+    
+  </section>
+
+  <section id="exotic">
+    <div class="wrap exo">
+      <div>
+        <h2 class="h2">Не только розы</h2>
+        <p class="diary">«Хватит прятать отсутствие идеи за облаками мелких соцветий и стандартными розами».<span class="diary-src">из рубрики мастерской «Дневник одной гипсофилы»</span></p>
+        <div class="prices">
+          <div class="row"><span>Протея «Мадиба»</span><span>1 900 ₽</span></div>
+          <div class="row"><span>Протея «Венус»</span><span>1 550 ₽</span></div>
+          <div class="row"><span>Букет «Ветка» из пионовидной розы и капсикума</span><span>6 565 ₽</span></div>
+          <div class="row"><span>Готовые интерьерные букеты</span><span>от 2 500 ₽</span></div>
+          <div class="row"><span>Комплимент с экзотическим цветком</span><span>от 1 400 ₽</span></div>
+        </div>
+        <p class="fine">Новинки недели в канале: цимбидиум, брассика, леукодендрон, гербера премиум, диантус «Фисташка».</p>
+      </div>
+      <div class="grid4">
+        <figure><img class="lit-soft" src="assets/x1.webp" alt="Декоративная капуста брассика" loading="lazy"><figcaption>брассика</figcaption></figure>
+        <figure><img class="lit-soft" src="assets/x2.webp" alt="Красная гербера с тонкими лепестками" loading="lazy"><figcaption>гербера</figcaption></figure>
+        <figure><img class="lit-soft" src="assets/x3.webp" alt="Белые шаровидные экзотические цветы" loading="lazy"><figcaption>новинка недели</figcaption></figure>
+        <figure><img class="lit-soft" src="assets/x4.webp" alt="Бордовая и белая шаровидные хризантемы" loading="lazy"><figcaption>хризантемы</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="winter" id="winter">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 class="h2">Новогодние композиции</h2>
+          <p class="sub">Живая хвоя, шишки, ягоды илекса и серебро. Готовиться к праздникам заранее приятнее – без декабрьской суеты.</p>
+        </div>
+      </div>
+      <div class="wgrid">
+        <figure class="big"><img src="assets/n3.webp" alt="Композиция с оранжевым илексом, гвоздиками и хвоей в металлическом кашпо" loading="lazy"></figure>
+        <figure><img src="assets/n1.webp" alt="Новогодний венок с сухими апельсинами и шишками" loading="lazy"></figure>
+        <figure><img src="assets/n4.webp" alt="Белая зимняя композиция с шарами и жемчугом" loading="lazy"></figure>
+        <figure><img src="assets/n2.webp" alt="Букет из живой хвои с сухими апельсинами" loading="lazy"></figure>
+        <figure><img src="assets/hero2.webp" alt="Зимняя композиция в корзине с шишками и серебристыми шарами" loading="lazy"></figure>
+      </div>
+      <div class="wnote">
+        <p><b>Композиция с огненным илексом – 7 845 ₽.</b> Сосна, кипарисовик, эвкалипт и магнолия в металлическом кашпо – устойчивая, для дома или офиса.</p>
+        <p><b>Зимняя корзина не требует ухода</b> и радует всю зиму – на праздничном столе, консоли или у камина. Цены остальных – по запросу.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap rev-g">
+      <div>
+        <h2 class="h2">Что пишут гости</h2>
+        <blockquote class="big-q" style="margin-top:22px">«Давно не было такого, что прошло <em>11 дней</em>, а с цветами всё хорошо».<cite>Михаил Николаевич Кокин, 18 сентября – покупал жене на день рождения</cite></blockquote>
+        <div class="score"><b>5,0</b><span>41 оценка на Яндекс Картах, все 34 отзыва – на пять звёзд</span></div>
+      </div>
+      <div class="revs">
+        <blockquote class="rev"><p>Собирали букет маме на юбилей, запрос был на осенний, необычный и яркий – выполнено на 1000 из 10. Цветы все свежие, сборка и упаковка букета и сам подход на высоте!</p><cite>Лидия Юскова<small>16 октября</small></cite></blockquote>
+        <blockquote class="rev"><p>Флорист с высочайшим чувством вкуса и стиля, собирает композиции из казалось бы на первый взгляд не сочетаемых позиций – получается всегда очень красиво.</p><cite>Софья<small>27 октября</small></cite></blockquote>
+        <blockquote class="rev"><p>Был запрос на очень необычный букет для супруги. Подобрали букет в мой бюджет, и он получился космической красоты. Отдельное спасибо за открытку с предсказаниями!</p><cite>Ильмир Т.<small>4 октября</small></cite></blockquote>
+        <blockquote class="rev"><p>Очень уютная атмосфера, прекрасный коллектив. Розы очень вкусно пахнут и долго стоят. Ещё и комплимент подарили в виде карточки с желанием.</p><cite>Евгения Олесик<small>1 октября</small></cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2 class="h2">Как заказать букет</h2>
+      <p class="sub">Зайдите в мастерскую у Окружной или решите всё в переписке.</p>
+      <div class="steps">
+        <div class="step"><i>1</i><h3>Напишите или позвоните</h3><p>Расскажите повод, кому букет и бюджет. Можно прислать фото из витрины, которое понравилось.</p></div>
+        <div class="step"><i>2</i><h3>Флорист предложит варианты</h3><p>Классику, мини-формат или что-то смелое – с протеей, антуриумом, ветками илекса.</p></div>
+        <div class="step"><i>3</i><h3>Заберите или получите</h3><p>Заберите в мастерской – Пн–Сб с 8:00 до 21:00, Вс с 10:00 – или договоритесь о доставке.</p></div>
+      </div>
+      <div class="acts">
+        <a class="btn btn-gold" href="https://wa.me/79771103301" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-line" href="tel:+79771103301">Позвонить</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap shop-g">
+      <div class="shop-pic"><img src="assets/shop.webp" alt="Витрины мастерской Ветка с живыми цветами" loading="lazy"></div>
+      <div>
+        <h2 class="h2">Заходите в мастерскую</h2>
+        <p class="addr">Москва, Гостиничный проезд, 8к1, помещение 132</p>
+        <dl class="dl">
+          <dt>Рядом</dt><dd>240 м от метро «Окружная», 80 м от станции МЦК</dd>
+          <dt>Часы</dt><dd>Пн–Сб 8:00–21:00, Вс 10:00–21:00</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79771103301">+7 977 110-33-01</a></dd>
+          <dt>Ещё</dt><dd><a href="https://wa.me/79771103301" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/thevetkastoreokr" target="_blank" rel="noopener">канал в Телеграме</a>, <a href="https://vk.ru/thevetkastore" target="_blank" rel="noopener">ВКонтакте</a></dd>
+        </dl>
+        <div class="tags"><span>оплата картой, СБП и наличными</span><span>парковка</span><span>упаковка подарков</span><span>доставка</span><span>свадебная флористика</span><span>можно с питомцем</span></div>
+        <div class="acts">
+          <a class="btn btn-gold" href="https://yandex.ru/maps/org/vetka/179918438398/" target="_blank" rel="noopener">Построить маршрут</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ветка – цветочная мастерская на Окружной, Москва</span>
+    <a href="https://irinamaster.com/">← Вернуться на главную</a>
+    <span>Сайт сделан студией <a href="https://irinamaster.com/">«Мастер»</a></span>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/79771103301" target="_blank" rel="noopener" aria-label="Заказать букет в WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 16 C 10 12, 12 9, 16.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10.2 12.4 C 8.8 11.6, 8.3 10.2, 8.7 9 C 10 9.6, 10.6 11, 10.2 12.4 Z M13 9.9 C 14.2 9.2, 15.6 9.3, 16.4 9.9 C 15.5 11, 14 11, 13 9.9 Z" fill="currentColor"/></svg>
+  <span>Заказать букет</span>
+</a>
+
+<script>
+// лента витрины: копия карточек для бесконечного движения
+{const s=document.getElementById('strip');[...s.children].forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');s.appendChild(k)})}
+// защита от копирования (отпугивает, но не защищает полностью)
+['contextmenu','dragstart','copy','cut','selectstart'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault()));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','s','u','a'].includes(e.key.toLowerCase()))e.preventDefault();});
+</script>
+</body>
+</html>
